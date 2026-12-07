@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: grupo1-classificacao-selecoes
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz

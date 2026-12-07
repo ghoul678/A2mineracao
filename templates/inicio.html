@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Previsão de partidas entre seleções</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4ef;color:#132f28;font:17px/1.55 system-ui,sans-serif}
+main{margin:5vh auto;padding:24px;max-width:810px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.045em;margin:.4em 0}
+section{background:#fff;border:1px solid #cddbd1;padding:clamp(16px,4vw,32px);border-radius:12px;margin-top:22px}
+label{display:block;font-weight:650}select,button{font:inherit;padding:9px 12px;border-radius:6px;margin:5px 3px 6px 0;max-width:100%}
+select{border:1px solid #879f92;background:white}button{background:#126148;color:white;border:0;cursor:pointer}
+form+form{margin-top:14px}h2{line-height:1.25}meter{width:55%;vertical-align:middle}small{color:#456357}summary{cursor:pointer}
+</style><main><small>Grupo 1 · Mineração de Dados</small><h1>Previsão de partidas entre seleções</h1>
+<p>Escolha um jogo de 2020 a 2024 para ver a previsão de <strong>{{ modelo }}</strong> com os dados disponíveis antes da partida.</p>
+<section><form><label for="ano">Ano</label><select name="ano" id="ano">{% for a in anos %}<option {% if a==ano %}selected{% endif %}>{{ a }}</option>{% endfor %}</select><button>Listar partidas</button></form>
+<form><input type="hidden" name="ano" value="{{ano}}"><label for="jogo">Partida</label><select name="jogo" id="jogo">{% for j in lista.itertuples() %}<option value="{{ j.Index }}" {% if j.Index==indice %}selected{% endif %}>{{j.data.strftime('%d/%m/%Y')}} · {{j.mandante}} × {{j.visitante}}</option>{% endfor %}</select><button>Prever resultado</button></form></section>
+{% if palpite %}<section><small>{{confronto.mandante}} × {{confronto.visitante}}</small><h2>{{rotulos[palpite.classe]}}</h2>
+{% for classe,p in palpite.probabilidades.items() %}<div>{{rotulos[classe]}} · {{'%.1f'|format(p*100)}}%<br><meter aria-label="{{rotulos[classe]}}" min="0" max="1" value="{{p}}"></meter></div>{% endfor %}
+<details><summary>Conferir resultado real</summary>{{rotulos[confronto.resultado]}}</details></section>{% endif %}</main></html>
